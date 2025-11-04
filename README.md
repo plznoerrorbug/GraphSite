@@ -36,6 +36,12 @@ python ./script/GraphSite_predict.py --path ./demo/ --id 6ymw_B --msa single
 ```
 Set `--msa evo` to use only evolutionary features (PSSM + HMM) as MSA information (might causes large performance drop); Set `--msa both` to use the full version of GraphSite, which is the default option.  
 
+# Input requirements and DNA binding interpretation
+- GraphSite only requires protein-derived inputs: the AlphaFold2 predicted structure (`.pdb`), the AlphaFold2 single representation (`_single.npy`, unless you choose `--msa evo`), and optional evolutionary profiles generated from UniRef90/Uniclust30.
+- You do **not** need to provide any DNA sequence or structure. The model predicts which protein residues are likely to bind DNA in general, based on patterns learned from known protein–DNA complexes.
+- The prediction output is a probability for each amino-acid residue in the protein. Residues with scores above the reported threshold are classified as DNA-binding sites, without specifying a particular DNA target sequence.
+- **For detailed explanation about DNA input and binding prediction, please see [DNA_INPUT_FAQ.md](DNA_INPUT_FAQ.md)**
+
 # Dataset and model  
 We provide the datasets, the pre-predicted structures, the single representations, and the pre-trained models here for those interested in reproducing our paper.  
 The datasets used in this study (DNA_Train_573, DNA_Test_129 and DNA_Test_181) are stored in ./Dataset/ in fasta format.  
